@@ -19,7 +19,8 @@
 
   <div class="rk-wrap">
     <div class="rk-stats rk-reveal">
-      <div class="rk-stat"><b>4</b><span>nodes</span></div>
+      <div class="rk-stat"><b>3</b><span>k3s nodes</span></div>
+      <div class="rk-stat"><b>1</b><span>docker host</span></div>
       <div class="rk-stat"><b>2</b><span>gpus</span></div>
       <div class="rk-stat"><b>38</b><span>workloads</span></div>
       <div class="rk-stat"><b>1</b><span>git repo</span></div>
@@ -50,12 +51,12 @@
 
         <!-- cluster panel -->
         <rect x="538" y="40" width="330" height="208" rx="16" fill="rgba(var(--color-primary-500), 0.06)" stroke="rgba(var(--color-primary-500), 0.4)" stroke-width="1.4" />
-        <text x="558" y="66" class="hl-mono hl-label">k3s · 4 nodes</text>
+        <text x="558" y="66" class="hl-mono hl-label">k3s · 3 nodes + 1 docker host</text>
         <g>
           <rect x="558" y="92" width="140" height="38" rx="10" class="hl-node" /><circle cx="576" cy="103" r="3.5" class="hl-dot" />
           <text x="588" y="107" class="hl-mono hl-strong">anchor</text><text x="588" y="121" class="hl-mono hl-dim">cp·edge·amd64</text>
           <rect x="714" y="92" width="140" height="38" rx="10" class="hl-node" /><circle cx="732" cy="103" r="3.5" class="hl-dot" />
-          <text x="744" y="107" class="hl-mono hl-strong">brain</text><text x="744" y="121" class="hl-mono hl-dim">gpu·arm64</text>
+          <text x="744" y="107" class="hl-mono hl-strong">brain</text><text x="744" y="121" class="hl-mono hl-dim">docker·gpu</text>
           <rect x="558" y="146" width="140" height="38" rx="10" class="hl-node" /><circle cx="576" cy="157" r="3.5" class="hl-dot" />
           <text x="588" y="161" class="hl-mono hl-strong">sidekick</text><text x="588" y="175" class="hl-mono hl-dim">gpu·arm64</text>
           <rect x="714" y="146" width="140" height="38" rx="10" class="hl-node" /><circle cx="732" cy="157" r="3.5" class="hl-dot" />
@@ -174,7 +175,7 @@
 {{/* ---------------- nodes ---------------- */}}
 <section class="rk-section rk-band">
   <div class="rk-wrap">
-    {{ partial "rk/section-head.html" (dict "eyebrow" "fleet" "title" "Meet the nodes" "sub" "Four machines of very different sizes, scheduled as one.") }}
+    {{ partial "rk/section-head.html" (dict "eyebrow" "fleet" "title" "Meet the nodes" "sub" "Four machines of very different sizes — three scheduled by k3s, one free-running on Docker.") }}
     <div class="rk-grid rk-grid-4 rk-reveal">
       <div class="rk-card rk-hl-node">
         <div class="rk-card-name rk-mono">anchor</div>
@@ -183,8 +184,8 @@
       </div>
       <div class="rk-card rk-hl-node">
         <div class="rk-card-name rk-mono">brain</div>
-        <p class="rk-card-desc">The NVIDIA DGX Spark with the modern GPU. Tainted and quiet — only inference workloads that ask for it get scheduled here.</p>
-        <div class="rk-card-meta"><span>arm64</span><span>dgx spark</span><span>inference</span></div>
+        <p class="rk-card-desc">The NVIDIA DGX Spark with the modern GPU. Runs bare Docker outside k3s — it serves the local LLM that backs the home AI stack and reports to the Portainer hub.</p>
+        <div class="rk-card-meta"><span>arm64</span><span>dgx spark</span><span>docker</span><span>vllm</span></div>
       </div>
       <div class="rk-card rk-hl-node">
         <div class="rk-card-name rk-mono">sidekick</div>

@@ -6,9 +6,9 @@
   <div class="rk-hero-grid" aria-hidden="true"></div>
   <div class="rk-hl-hero-inner rk-reveal">
     <span class="rk-eyebrow">homelab</span>
-    <h1 class="rk-hl-title">Four machines.<br /><span class="rk-gradient-text">One repo.</span></h1>
+    <h1 class="rk-hl-title">Five machines.<br /><span class="rk-gradient-text">One repo.</span></h1>
     <p class="rk-hl-sub">
-      A self-hosted Kubernetes cluster plus a GPU host that deliberately runs
+      A four-node Kubernetes cluster plus a GPU host that deliberately runs
       bare Docker outside it — declarative where it matters, GitOps-reconciled,
       LAN-first. Almost everything starts as a commit.
     </p>
@@ -20,10 +20,10 @@
 
   <div class="rk-wrap">
     <div class="rk-stats rk-reveal">
-      <div class="rk-stat"><b>3</b><span>k3s nodes</span></div>
+      <div class="rk-stat"><b>4</b><span>k3s nodes</span></div>
       <div class="rk-stat"><b>1</b><span>docker host</span></div>
       <div class="rk-stat"><b>2</b><span>gpus</span></div>
-      <div class="rk-stat"><b>49</b><span>workloads</span></div>
+      <div class="rk-stat"><b>51</b><span>workloads</span></div>
       <div class="rk-stat"><b>1</b><span>git repo</span></div>
     </div>
   </div>
@@ -34,7 +34,7 @@
   <div class="rk-wrap">
     {{ partial "rk/section-head.html" (dict "eyebrow" "topology" "title" "The shape of it" "sub" "One commit travels the whole path; anything that drifts gets reverted.") }}
     <div class="rk-hl-canvas rk-reveal">
-      <svg viewBox="0 0 980 300" role="img" aria-label="Diagram: a git repo feeds ArgoCD, which reconciles a three-node k3s cluster; beside it a separate bare-Docker GPU host reports into the cluster's monitoring; browsers reach everything through Traefik; state lives on a NAS." class="rk-hl-svg">
+      <svg viewBox="0 0 980 360" role="img" aria-label="Diagram: a git repo feeds ArgoCD, which reconciles a four-node k3s cluster; beside it a separate bare-Docker GPU host reports into the cluster's monitoring; browsers reach everything through Traefik; state lives on a NAS." class="rk-hl-svg">
         <defs>
           <marker id="hl-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="rgb(var(--color-primary-500))" />
@@ -46,13 +46,13 @@
           <path d="M208 82 H 250" marker-end="url(#hl-arrow)" />
           <path d="M418 82 H 530" marker-end="url(#hl-arrow)" />
           <path d="M208 180 C 290 146, 420 142, 530 145" marker-end="url(#hl-arrow)" />
-          <path d="M566 248 C 540 288, 470 290, 422 232" marker-end="url(#hl-arrow)" />
+          <path d="M566 302 C 540 336, 470 338, 422 232" marker-end="url(#hl-arrow)" />
         </g>
         <path d="M630 40 C 630 16, 338 14, 338 45" fill="none" stroke="rgb(var(--color-secondary-500))" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.65" marker-end="url(#hl-arrow)" />
 
         <!-- cluster panel -->
-        <rect x="538" y="40" width="196" height="208" rx="16" fill="rgba(var(--color-primary-500), 0.06)" stroke="rgba(var(--color-primary-500), 0.4)" stroke-width="1.4" />
-        <text x="558" y="66" class="hl-mono hl-label">k3s · 3 nodes</text>
+        <rect x="538" y="40" width="196" height="262" rx="16" fill="rgba(var(--color-primary-500), 0.06)" stroke="rgba(var(--color-primary-500), 0.4)" stroke-width="1.4" />
+        <text x="558" y="66" class="hl-mono hl-label">k3s · 4 nodes</text>
         <g>
           <rect x="558" y="92" width="140" height="38" rx="10" class="hl-node" /><circle cx="576" cy="103" r="3.5" class="hl-dot" />
           <text x="588" y="107" class="hl-mono hl-strong">anchor</text><text x="588" y="121" class="hl-mono hl-dim">cp·edge·amd64</text>
@@ -60,12 +60,14 @@
           <text x="588" y="161" class="hl-mono hl-strong">sidekick</text><text x="588" y="175" class="hl-mono hl-dim">gpu·arm64</text>
           <rect x="558" y="200" width="140" height="38" rx="10" class="hl-node" /><circle cx="576" cy="211" r="3.5" class="hl-dot" />
           <text x="588" y="215" class="hl-mono hl-strong">tinkerer</text><text x="588" y="229" class="hl-mono hl-dim">arm·debian</text>
+          <rect x="558" y="254" width="140" height="38" rx="10" class="hl-node" /><circle cx="576" cy="265" r="3.5" class="hl-dot" />
+          <text x="588" y="269" class="hl-mono hl-strong">echo</text><text x="588" y="283" class="hl-mono hl-dim">cp·edge-ha·amd64</text>
         </g>
         <!-- docker host panel: outside the cluster, reporting in -->
-        <rect x="762" y="40" width="200" height="208" rx="16" fill="rgba(var(--color-secondary-500), 0.05)" stroke="rgba(var(--color-secondary-500), 0.4)" stroke-width="1.4" stroke-dasharray="6 4" />
+        <rect x="762" y="40" width="200" height="262" rx="16" fill="rgba(var(--color-secondary-500), 0.05)" stroke="rgba(var(--color-secondary-500), 0.4)" stroke-width="1.4" stroke-dasharray="6 4" />
         <text x="782" y="66" class="hl-mono hl-label">docker · 1 host</text>
-        <rect x="782" y="92" width="140" height="38" rx="10" class="hl-node" /><circle cx="800" cy="103" r="3.5" class="hl-dot" />
-        <text x="812" y="107" class="hl-mono hl-strong">brain</text><text x="812" y="121" class="hl-mono hl-dim">gpu·llm·docker</text>
+        <rect x="782" y="152" width="140" height="38" rx="10" class="hl-node" /><circle cx="800" cy="163" r="3.5" class="hl-dot" />
+        <text x="812" y="167" class="hl-mono hl-strong">brain</text><text x="812" y="181" class="hl-mono hl-dim">gpu·llm·docker</text>
         <path d="M 762 111 H 734" fill="none" stroke="rgb(var(--color-secondary-500))" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.8" marker-end="url(#hl-arrow)" />
 
         <!-- source boxes (two aligned columns) -->
@@ -109,7 +111,7 @@
         <span class="rk-term-line rk-term-out">metrics-stack  <b>Synced</b>   <b>Healthy</b></span>
         <span class="rk-term-line rk-term-out">git-forge      <b>Synced</b>   <b>Healthy</b></span>
         <span class="rk-term-line rk-term-out">database       <b>Synced</b>   <b>Healthy</b></span>
-        <span class="rk-term-line rk-term-out">…45 more — every one green, every one from git</span>
+        <span class="rk-term-line rk-term-out">…47 more — every one from git</span>
       </div>
     </div>
   </div>
@@ -120,7 +122,7 @@
   <div class="rk-wrap">
     {{ partial "rk/section-head.html" (dict "eyebrow" "stack" "title" "What the cluster runs on" "sub" "Boring, proven open source — chosen to be maintainable at home scale.") }}
     <div class="rk-grid rk-grid-4 rk-reveal">
-      <div class="rk-card"><div class="rk-card-name">k3s</div><p class="rk-card-desc">The lightweight Kubernetes distro. Three heterogeneous nodes — x86 plus a fleet of ARM machines — one control plane. The DGX Spark sits outside on bare Docker.</p><div class="rk-card-meta"><span>orchestration</span></div></div>
+      <div class="rk-card"><div class="rk-card-name">k3s</div><p class="rk-card-desc">The lightweight Kubernetes distro. Four heterogeneous nodes — two x86 plus two ARM machines — one control plane. The DGX Spark sits outside on bare Docker.</p><div class="rk-card-meta"><span>orchestration</span></div></div>
       <div class="rk-card"><div class="rk-card-name">ArgoCD</div><p class="rk-card-desc">App-of-apps GitOps. Each application is one directory in one repo; new directories become new apps automatically.</p><div class="rk-card-meta"><span>delivery</span></div></div>
       <div class="rk-card"><div class="rk-card-name">Traefik</div><p class="rk-card-desc">The sole ingress at the edge, with cert-manager issuing wildcard TLS behind the router. Nothing is exposed to the internet.</p><div class="rk-card-meta"><span>edge</span></div></div>
       <div class="rk-card"><div class="rk-card-name">NFS + CSI</div><p class="rk-card-desc">State lives on a NAS via a CSI driver — Retain policy, per-PVC subdirs, SSD class for the latency-sensitive databases.</p><div class="rk-card-meta"><span>storage</span></div></div>
@@ -131,7 +133,7 @@
     </div>
 
     <div class="rk-hl-shelf rk-reveal">
-      <p class="rk-hl-shelf-lead">On top of the stack, ~30 of the 49 workloads are apps you'd recognise — the rest is
+      <p class="rk-hl-shelf-lead">On top of the stack, ~30 of the 51 workloads are apps you'd recognise — the rest is
       platform plumbing. All plain directories in one repo: no cloud subscriptions,
       no vendor lock-in, nothing that phones home.</p>
       <div class="rk-grid rk-grid-4 rk-hl-shelfgrid">
@@ -181,24 +183,126 @@
 {{/* ---------------- nodes ---------------- */}}
 <section class="rk-section rk-band">
   <div class="rk-wrap">
-    {{ partial "rk/section-head.html" (dict "eyebrow" "fleet" "title" "Meet the nodes" "sub" "Four machines of very different sizes — three scheduled by k3s, one free-running on Docker.") }}
-    <div class="rk-grid rk-grid-4 rk-reveal">
-      <div class="rk-card rk-hl-node">
+    {{ partial "rk/section-head.html" (dict "eyebrow" "fleet" "title" "Meet the machines" "sub" "Five machines of very different sizes — four scheduled by k3s, one free-running on Docker.") }}
+    <div class="rk-hl-fleet rk-reveal">
+      <div class="rk-card rk-device" style="--glow: 125, 211, 252;">
+        <div class="rk-device-art" aria-hidden="true">
+          <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="anc-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#565f6d"/><stop offset="1" stop-color="#262b33"/></linearGradient>
+              <linearGradient id="anc-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a414d"/><stop offset="1" stop-color="#171b21"/></linearGradient>
+            </defs>
+            <ellipse cx="100" cy="111" rx="40" ry="4.5" fill="rgba(0,0,0,0.28)"/>
+            <rect x="72" y="12" width="56" height="92" rx="7" fill="url(#anc-body)"/>
+            <rect x="78" y="18" width="44" height="80" rx="4" fill="url(#anc-face)"/>
+            <circle cx="100" cy="29" r="4.5" fill="#7dd3fc"/>
+            <circle cx="100" cy="29" r="8.5" fill="none" stroke="#7dd3fc" stroke-opacity="0.35" stroke-width="2"/>
+            <rect x="86" y="43" width="28" height="3" rx="1.5" fill="#565f6d"/>
+            <g fill="#3a414d">
+              <rect x="86" y="72" width="28" height="2.6" rx="1.3"/>
+              <rect x="86" y="78" width="28" height="2.6" rx="1.3"/>
+              <rect x="86" y="84" width="28" height="2.6" rx="1.3"/>
+            </g>
+            <rect x="78" y="102" width="10" height="5" rx="2" fill="#171b21"/>
+            <rect x="112" y="102" width="10" height="5" rx="2" fill="#171b21"/>
+          </svg>
+        </div>
         <div class="rk-card-name rk-mono">anchor</div>
         <p class="rk-card-desc">Control plane and edge. The dependable x86 workstation that carries the DNS and the ingress.</p>
         <div class="rk-card-meta"><span>amd64</span><span>ubuntu lts</span><span>cp + edge</span></div>
       </div>
-      <div class="rk-card rk-hl-node">
+      <div class="rk-card rk-device" style="--glow: 167, 139, 250;">
+        <div class="rk-device-art" aria-hidden="true">
+          <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ec-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c5563"/><stop offset="1" stop-color="#20242b"/></linearGradient>
+            </defs>
+            <ellipse cx="100" cy="106" rx="50" ry="4.5" fill="rgba(0,0,0,0.28)"/>
+            <rect x="52" y="40" width="96" height="58" rx="10" fill="url(#ec-body)"/>
+            <rect x="56" y="43" width="88" height="8" rx="4" fill="#ffffff" opacity="0.07"/>
+            <circle cx="67" cy="56" r="3.5" fill="#a78bfa"/>
+            <circle cx="67" cy="56" r="7" fill="none" stroke="#a78bfa" stroke-opacity="0.3" stroke-width="2"/>
+            <rect x="82" y="52.5" width="13" height="7" rx="1.5" fill="#171b21" stroke="#4c5563" stroke-width="1"/>
+            <rect x="99" y="52.5" width="13" height="7" rx="1.5" fill="#171b21" stroke="#4c5563" stroke-width="1"/>
+            <circle cx="126" cy="56" r="3" fill="#171b21" stroke="#4c5563" stroke-width="1"/>
+            <g fill="#3a414d" opacity="0.85">
+              <circle cx="120" cy="74" r="1.6"/><circle cx="127" cy="74" r="1.6"/><circle cx="134" cy="74" r="1.6"/>
+              <circle cx="120" cy="81" r="1.6"/><circle cx="127" cy="81" r="1.6"/><circle cx="134" cy="81" r="1.6"/>
+              <circle cx="120" cy="88" r="1.6"/><circle cx="127" cy="88" r="1.6"/><circle cx="134" cy="88" r="1.6"/>
+            </g>
+            <rect x="62" y="88" width="40" height="2.5" rx="1.25" fill="#a78bfa" opacity="0.55"/>
+          </svg>
+        </div>
+        <div class="rk-card-name rk-mono">echo</div>
+        <p class="rk-card-desc">A compact x86 mini PC — the cluster's second control plane and the other half of the HA edge. When the ingress rolls, echo keeps the lights on.</p>
+        <div class="rk-card-meta"><span>amd64</span><span>mini pc</span><span>cp + edge</span></div>
+      </div>
+      <div class="rk-card rk-device" style="--glow: 118, 185, 0;">
+        <div class="rk-device-art" aria-hidden="true">
+          <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="br-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23272e"/><stop offset="1" stop-color="#0b0d10"/></linearGradient>
+            </defs>
+            <ellipse cx="100" cy="108" rx="46" ry="4.5" fill="rgba(0,0,0,0.32)"/>
+            <rect x="60" y="24" width="80" height="78" rx="12" fill="url(#br-body)"/>
+            <rect x="64" y="27" width="72" height="16" rx="8" fill="#ffffff" opacity="0.05"/>
+            <circle cx="100" cy="58" r="6" fill="none" stroke="#76b900" stroke-width="1.6" opacity="0.85"/>
+            <circle cx="100" cy="58" r="2" fill="#76b900" opacity="0.85"/>
+            <rect x="66" y="84" width="68" height="7" rx="3.5" fill="#76b900" opacity="0.18"/>
+            <rect x="72" y="86" width="56" height="3" rx="1.5" fill="#76b900"/>
+          </svg>
+        </div>
         <div class="rk-card-name rk-mono">brain</div>
         <p class="rk-card-desc">The NVIDIA DGX Spark with the modern GPU. Runs bare Docker outside k3s — it serves the local LLM that backs the home AI stack, while its monitoring agents report into the cluster.</p>
         <div class="rk-card-meta"><span>arm64</span><span>dgx spark</span><span>docker</span><span>vllm</span></div>
       </div>
-      <div class="rk-card rk-hl-node">
+      <div class="rk-card rk-device" style="--glow: 52, 211, 153;">
+        <div class="rk-device-art" aria-hidden="true">
+          <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sk-pcb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14532d"/><stop offset="1" stop-color="#052e16"/></linearGradient>
+            </defs>
+            <ellipse cx="100" cy="106" rx="56" ry="4.5" fill="rgba(0,0,0,0.25)"/>
+            <rect x="42" y="30" width="116" height="64" rx="6" fill="url(#sk-pcb)"/>
+            <g fill="#d4a017">
+              <rect x="52" y="34" width="3" height="6" rx="0.8"/><rect x="60" y="34" width="3" height="6" rx="0.8"/><rect x="68" y="34" width="3" height="6" rx="0.8"/><rect x="76" y="34" width="3" height="6" rx="0.8"/><rect x="84" y="34" width="3" height="6" rx="0.8"/><rect x="92" y="34" width="3" height="6" rx="0.8"/><rect x="100" y="34" width="3" height="6" rx="0.8"/><rect x="108" y="34" width="3" height="6" rx="0.8"/><rect x="116" y="34" width="3" height="6" rx="0.8"/><rect x="124" y="34" width="3" height="6" rx="0.8"/><rect x="132" y="34" width="3" height="6" rx="0.8"/><rect x="140" y="34" width="3" height="6" rx="0.8"/>
+            </g>
+            <rect x="84" y="52" width="32" height="26" rx="3" fill="#0f172a"/>
+            <rect x="88" y="56" width="24" height="18" rx="2" fill="#1e293b"/>
+            <rect x="38" y="42" width="10" height="13" rx="1.5" fill="#94a3b8"/>
+            <rect x="38" y="60" width="10" height="9" rx="1.5" fill="#94a3b8"/>
+            <rect x="38" y="73" width="10" height="9" rx="1.5" fill="#94a3b8"/>
+            <circle cx="48" cy="88" r="2.5" fill="#052e16" stroke="#d4a017" stroke-width="0.8"/>
+            <circle cx="152" cy="88" r="2.5" fill="#052e16" stroke="#d4a017" stroke-width="0.8"/>
+            <circle cx="152" cy="36" r="2.5" fill="#052e16" stroke="#d4a017" stroke-width="0.8"/>
+          </svg>
+        </div>
         <div class="rk-card-name rk-mono">sidekick</div>
         <p class="rk-card-desc">An NVIDIA Jetson with spare GPU cycles. Untainted, so it catches general workloads whenever it's idle.</p>
         <div class="rk-card-meta"><span>arm64</span><span>gpu</span><span>tegra</span></div>
       </div>
-      <div class="rk-card rk-hl-node">
+      <div class="rk-card rk-device" style="--glow: 248, 113, 113;">
+        <div class="rk-device-art" aria-hidden="true">
+          <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="tk-pcb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b91c1c"/><stop offset="1" stop-color="#7f1d1d"/></linearGradient>
+            </defs>
+            <ellipse cx="100" cy="106" rx="56" ry="4.5" fill="rgba(0,0,0,0.25)"/>
+            <rect x="42" y="30" width="116" height="64" rx="6" fill="url(#tk-pcb)"/>
+            <rect x="52" y="33" width="88" height="7" rx="1.5" fill="#292524"/>
+            <g fill="#d4a017">
+              <rect x="55" y="34.5" width="2.5" height="4" rx="0.6"/><rect x="61" y="34.5" width="2.5" height="4" rx="0.6"/><rect x="67" y="34.5" width="2.5" height="4" rx="0.6"/><rect x="73" y="34.5" width="2.5" height="4" rx="0.6"/><rect x="79" y="34.5" width="2.5" height="4" rx="0.6"/><rect x="85" y="34.5" width="2.5" height="4" rx="0.6"/><rect x="91" y="34.5" width="2.5" height="4" rx="0.6"/><rect x="97" y="34.5" width="2.5" height="4" rx="0.6"/><rect x="103" y="34.5" width="2.5" height="4" rx="0.6"/><rect x="109" y="34.5" width="2.5" height="4" rx="0.6"/><rect x="115" y="34.5" width="2.5" height="4" rx="0.6"/><rect x="121" y="34.5" width="2.5" height="4" rx="0.6"/><rect x="127" y="34.5" width="2.5" height="4" rx="0.6"/><rect x="133" y="34.5" width="2.5" height="4" rx="0.6"/>
+            </g>
+            <rect x="86" y="54" width="28" height="22" rx="2" fill="#1c1917"/>
+            <rect x="150" y="40" width="12" height="15" rx="1.5" fill="#cbd5e1"/>
+            <rect x="150" y="60" width="12" height="11" rx="1.5" fill="#cbd5e1"/>
+            <rect x="150" y="76" width="12" height="8" rx="1.5" fill="#94a3b8"/>
+            <rect x="46" y="86" width="9" height="6" rx="2" fill="#94a3b8"/>
+            <rect x="60" y="48" width="14" height="4" rx="1" fill="#e7e5e4" opacity="0.85"/>
+            <circle cx="48" cy="36" r="2.2" fill="#7f1d1d" stroke="#fca5a5" stroke-width="0.7"/>
+            <circle cx="152" cy="90" r="2.2" fill="#7f1d1d" stroke="#fca5a5" stroke-width="0.7"/>
+          </svg>
+        </div>
         <div class="rk-card-name rk-mono">tinkerer</div>
         <p class="rk-card-desc">A Raspberry Pi doing genuinely useful work. Light services only — RAM is the currency here.</p>
         <div class="rk-card-meta"><span>arm64</span><span>debian</span><span>light</span></div>
@@ -213,11 +317,45 @@
     {{ partial "rk/section-head.html" (dict "eyebrow" "network & storage" "title" "Under the hood" "sub" "The router and the disks the whole cluster leans on.") }}
     <div class="rk-grid rk-grid-2 rk-reveal">
       <div class="rk-card">
+        <div class="rk-device-art rk-device-art--sm" aria-hidden="true" style="--glow: 56, 189, 248;">
+          <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="rt-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#cbd5e1"/></linearGradient>
+              <linearGradient id="rt-led" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+            </defs>
+            <ellipse cx="100" cy="104" rx="38" ry="4.5" fill="rgba(0,0,0,0.2)"/>
+            <path d="M82 34 Q100 20 118 34" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
+            <path d="M89 41 Q100 32 111 41" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
+            <rect x="66" y="46" width="68" height="50" rx="16" fill="url(#rt-body)"/>
+            <rect x="66" y="46" width="68" height="50" rx="16" fill="none" stroke="#94a3b8" stroke-width="1" opacity="0.6"/>
+            <rect x="78" y="84.5" width="44" height="6.5" rx="3.25" fill="#38bdf8" opacity="0.18"/>
+            <rect x="80" y="86" width="40" height="3.5" rx="1.75" fill="url(#rt-led)"/>
+            <circle cx="100" cy="58" r="3" fill="#94a3b8" opacity="0.7"/>
+          </svg>
+        </div>
         <div class="rk-card-name">UniFi Dream Router</div>
         <p class="rk-card-desc">The network itself is UniFi. The UDR runs the LAN and hands DNS upstream to AdGuard Home, which serves the <span class="rk-mono">*.lan</span> wildcard — every app gets a name without touching the internet. A small syncer polls live UniFi clients and keeps per-device DNS records current, so even DHCP leases become GitOps-adjacent.</p>
         <div class="rk-card-meta"><a href="https://github.com/rajkumaar23/unifi-adguard-sync" target="_blank" rel="noopener" class="rk-link-arrow">syncer source →</a></div>
       </div>
       <div class="rk-card">
+        <div class="rk-device-art rk-device-art--sm" aria-hidden="true" style="--glow: 251, 191, 36;">
+          <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ns-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f4650"/><stop offset="1" stop-color="#1c2026"/></linearGradient>
+            </defs>
+            <ellipse cx="100" cy="108" rx="52" ry="4.5" fill="rgba(0,0,0,0.28)"/>
+            <rect x="48" y="28" width="104" height="72" rx="8" fill="url(#ns-body)"/>
+            <rect x="58" y="38" width="84" height="15" rx="3" fill="#12151a"/>
+            <circle cx="66" cy="45.5" r="2.4" fill="#4ade80"/>
+            <rect x="118" y="42.5" width="18" height="6" rx="1.5" fill="#3f4650"/>
+            <rect x="58" y="57" width="84" height="15" rx="3" fill="#12151a"/>
+            <circle cx="66" cy="64.5" r="2.4" fill="#4ade80"/>
+            <rect x="118" y="61.5" width="18" height="6" rx="1.5" fill="#3f4650"/>
+            <rect x="58" y="76" width="84" height="15" rx="3" fill="#12151a"/>
+            <circle cx="66" cy="83.5" r="2.4" fill="#fbbf24"/>
+            <rect x="118" y="80.5" width="18" height="6" rx="1.5" fill="#3f4650"/>
+          </svg>
+        </div>
         <div class="rk-card-name">The NAS</div>
         <p class="rk-card-desc">Every persistent byte in the cluster lives on a self-built NAS — all PVCs served over NFS via a CSI driver with <span class="rk-mono">Retain</span> policy, an SSD class for latency-sensitive databases, and an IPMI-scheduled backup drive that wakes only when it's needed.</p>
         <div class="rk-card-meta"><a href="/posts/nas/" class="rk-link-arrow">read the build log →</a></div>

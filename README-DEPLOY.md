@@ -40,6 +40,7 @@ No pre-build step needed — all live data is fetched in the browser:
 | Live GitHub stats hydration + snapshot fallback | `assets/js/gh-stats.js`, `static/data/github.json` |
 | Card partials + fingerprinted asset hook | `layouts/_partials/rk/*`, `extend-head.html` |
 | Project grid, post card grid (cover + gradient placeholder), about timeline, 404 | `layouts/{projects,posts,about}/list.html`, `404.html` |
+| Homelab topology, machine photos, and service logos | `layouts/homelab/list.html`, `static/img/devices/*`, `static/img/apps/*`, `assets/css/custom.css` |
 | Hand-written config data (language colors, terminal script, timeline) | `data/` |
 
 Mobile: grids collapse 3→2→1 at 960/620 px, hero/decorations have a 640 px

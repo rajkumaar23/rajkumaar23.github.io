@@ -1,15 +1,15 @@
 {{ define "main" }}
-{{/* Homelab — public, sanitised view of the cluster. No hostnames, IPs or URLs here. */}}
+{{/* Homelab — public view of the cluster. Real hostnames are fine; no IPs, credentials or private URLs. */}}
 
 <header class="rk-hl-hero">
   <div class="rk-hero-aurora" aria-hidden="true"></div>
   <div class="rk-hero-grid" aria-hidden="true"></div>
   <div class="rk-hl-hero-inner rk-reveal">
     <span class="rk-eyebrow">homelab</span>
-    <h1 class="rk-hl-title">Four machines.<br /><span class="rk-gradient-text">One repo.</span></h1>
+    <h1 class="rk-hl-title">Five machines.<br /><span class="rk-gradient-text">One repo.</span></h1>
     <p class="rk-hl-sub">
-      A self-hosted Kubernetes cluster plus a GPU host that deliberately runs
-      bare Docker outside it — declarative where it matters, GitOps-reconciled,
+      A four-node Kubernetes cluster plus a GPU host that deliberately runs
+      outside the cluster — declarative where it matters, GitOps-reconciled,
       LAN-first. Almost everything starts as a commit.
     </p>
     <span class="rk-hero-status">
@@ -20,11 +20,10 @@
 
   <div class="rk-wrap">
     <div class="rk-stats rk-reveal">
-      <div class="rk-stat"><b>3</b><span>k3s nodes</span></div>
+      <div class="rk-stat"><b>4</b><span>k3s nodes</span></div>
       <div class="rk-stat"><b>1</b><span>docker host</span></div>
       <div class="rk-stat"><b>2</b><span>gpus</span></div>
-      <div class="rk-stat"><b>49</b><span>workloads</span></div>
-      <div class="rk-stat"><b>1</b><span>git repo</span></div>
+      <div class="rk-stat"><b>51</b><span>workloads</span></div>
     </div>
   </div>
 </header>
@@ -34,7 +33,7 @@
   <div class="rk-wrap">
     {{ partial "rk/section-head.html" (dict "eyebrow" "topology" "title" "The shape of it" "sub" "One commit travels the whole path; anything that drifts gets reverted.") }}
     <div class="rk-hl-canvas rk-reveal">
-      <svg viewBox="0 0 980 300" role="img" aria-label="Diagram: a git repo feeds ArgoCD, which reconciles a three-node k3s cluster; beside it a separate bare-Docker GPU host reports into the cluster's monitoring; browsers reach everything through Traefik; state lives on a NAS." class="rk-hl-svg">
+      <svg viewBox="0 0 980 360" role="img" aria-label="Diagram: a git repo feeds ArgoCD, which reconciles a four-node k3s cluster; beside it a separate bare-Docker GPU host reports into the cluster's monitoring; browsers reach everything through Traefik; state lives on a NAS." class="rk-hl-svg">
         <defs>
           <marker id="hl-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="rgb(var(--color-primary-500))" />
@@ -46,26 +45,28 @@
           <path d="M208 82 H 250" marker-end="url(#hl-arrow)" />
           <path d="M418 82 H 530" marker-end="url(#hl-arrow)" />
           <path d="M208 180 C 290 146, 420 142, 530 145" marker-end="url(#hl-arrow)" />
-          <path d="M566 248 C 540 288, 470 290, 422 232" marker-end="url(#hl-arrow)" />
+          <path d="M566 302 C 540 336, 470 338, 422 232" marker-end="url(#hl-arrow)" />
         </g>
         <path d="M630 40 C 630 16, 338 14, 338 45" fill="none" stroke="rgb(var(--color-secondary-500))" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.65" marker-end="url(#hl-arrow)" />
 
         <!-- cluster panel -->
-        <rect x="538" y="40" width="196" height="208" rx="16" fill="rgba(var(--color-primary-500), 0.06)" stroke="rgba(var(--color-primary-500), 0.4)" stroke-width="1.4" />
-        <text x="558" y="66" class="hl-mono hl-label">k3s · 3 nodes</text>
+        <rect x="538" y="40" width="196" height="262" rx="16" fill="rgba(var(--color-primary-500), 0.06)" stroke="rgba(var(--color-primary-500), 0.4)" stroke-width="1.4" />
+        <text x="558" y="66" class="hl-mono hl-label">k3s · 4 nodes</text>
         <g>
           <rect x="558" y="92" width="140" height="38" rx="10" class="hl-node" /><circle cx="576" cy="103" r="3.5" class="hl-dot" />
-          <text x="588" y="107" class="hl-mono hl-strong">anchor</text><text x="588" y="121" class="hl-mono hl-dim">cp·edge·amd64</text>
+          <text x="588" y="107" class="hl-mono hl-strong">homelab</text><text x="588" y="121" class="hl-mono hl-dim">cp·edge·amd64</text>
           <rect x="558" y="146" width="140" height="38" rx="10" class="hl-node" /><circle cx="576" cy="157" r="3.5" class="hl-dot" />
-          <text x="588" y="161" class="hl-mono hl-strong">sidekick</text><text x="588" y="175" class="hl-mono hl-dim">gpu·arm64</text>
+          <text x="588" y="161" class="hl-mono hl-strong">jetson</text><text x="588" y="175" class="hl-mono hl-dim">gpu·arm64</text>
           <rect x="558" y="200" width="140" height="38" rx="10" class="hl-node" /><circle cx="576" cy="211" r="3.5" class="hl-dot" />
-          <text x="588" y="215" class="hl-mono hl-strong">tinkerer</text><text x="588" y="229" class="hl-mono hl-dim">arm·debian</text>
+          <text x="588" y="215" class="hl-mono hl-strong">raspberry</text><text x="588" y="229" class="hl-mono hl-dim">arm·debian</text>
+          <rect x="558" y="254" width="140" height="38" rx="10" class="hl-node" /><circle cx="576" cy="265" r="3.5" class="hl-dot" />
+          <text x="588" y="269" class="hl-mono hl-strong">mp9</text><text x="588" y="283" class="hl-mono hl-dim">cp·edge-ha·amd64</text>
         </g>
         <!-- docker host panel: outside the cluster, reporting in -->
-        <rect x="762" y="40" width="200" height="208" rx="16" fill="rgba(var(--color-secondary-500), 0.05)" stroke="rgba(var(--color-secondary-500), 0.4)" stroke-width="1.4" stroke-dasharray="6 4" />
-        <text x="782" y="66" class="hl-mono hl-label">docker · 1 host</text>
-        <rect x="782" y="92" width="140" height="38" rx="10" class="hl-node" /><circle cx="800" cy="103" r="3.5" class="hl-dot" />
-        <text x="812" y="107" class="hl-mono hl-strong">brain</text><text x="812" y="121" class="hl-mono hl-dim">gpu·llm·docker</text>
+        <rect x="762" y="40" width="200" height="262" rx="16" fill="rgba(var(--color-secondary-500), 0.05)" stroke="rgba(var(--color-secondary-500), 0.4)" stroke-width="1.4" stroke-dasharray="6 4" />
+        <text x="782" y="66" class="hl-mono hl-label">outside k3s · 1 host</text>
+        <rect x="782" y="152" width="140" height="38" rx="10" class="hl-node" /><circle cx="800" cy="163" r="3.5" class="hl-dot" />
+        <text x="812" y="167" class="hl-mono hl-strong">spark</text><text x="812" y="181" class="hl-mono hl-dim">gpu·llm</text>
         <path d="M 762 111 H 734" fill="none" stroke="rgb(var(--color-secondary-500))" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.8" marker-end="url(#hl-arrow)" />
 
         <!-- source boxes (two aligned columns) -->
@@ -109,7 +110,7 @@
         <span class="rk-term-line rk-term-out">metrics-stack  <b>Synced</b>   <b>Healthy</b></span>
         <span class="rk-term-line rk-term-out">git-forge      <b>Synced</b>   <b>Healthy</b></span>
         <span class="rk-term-line rk-term-out">database       <b>Synced</b>   <b>Healthy</b></span>
-        <span class="rk-term-line rk-term-out">…45 more — every one green, every one from git</span>
+        <span class="rk-term-line rk-term-out">…47 more — every one from git</span>
       </div>
     </div>
   </div>
@@ -120,7 +121,7 @@
   <div class="rk-wrap">
     {{ partial "rk/section-head.html" (dict "eyebrow" "stack" "title" "What the cluster runs on" "sub" "Boring, proven open source — chosen to be maintainable at home scale.") }}
     <div class="rk-grid rk-grid-4 rk-reveal">
-      <div class="rk-card"><div class="rk-card-name">k3s</div><p class="rk-card-desc">The lightweight Kubernetes distro. Three heterogeneous nodes — x86 plus a fleet of ARM machines — one control plane. The DGX Spark sits outside on bare Docker.</p><div class="rk-card-meta"><span>orchestration</span></div></div>
+      <div class="rk-card"><div class="rk-card-name">k3s</div><p class="rk-card-desc">The lightweight Kubernetes distro. Four heterogeneous nodes — two x86 plus two ARM machines — one control plane. The DGX Spark sits outside the cluster.</p><div class="rk-card-meta"><span>orchestration</span></div></div>
       <div class="rk-card"><div class="rk-card-name">ArgoCD</div><p class="rk-card-desc">App-of-apps GitOps. Each application is one directory in one repo; new directories become new apps automatically.</p><div class="rk-card-meta"><span>delivery</span></div></div>
       <div class="rk-card"><div class="rk-card-name">Traefik</div><p class="rk-card-desc">The sole ingress at the edge, with cert-manager issuing wildcard TLS behind the router. Nothing is exposed to the internet.</p><div class="rk-card-meta"><span>edge</span></div></div>
       <div class="rk-card"><div class="rk-card-name">NFS + CSI</div><p class="rk-card-desc">State lives on a NAS via a CSI driver — Retain policy, per-PVC subdirs, SSD class for the latency-sensitive databases.</p><div class="rk-card-meta"><span>storage</span></div></div>
@@ -131,7 +132,7 @@
     </div>
 
     <div class="rk-hl-shelf rk-reveal">
-      <p class="rk-hl-shelf-lead">On top of the stack, ~30 of the 49 workloads are apps you'd recognise — the rest is
+      <p class="rk-hl-shelf-lead">On top of the stack, ~30 of the 51 workloads are apps you'd recognise — the rest is
       platform plumbing. All plain directories in one repo: no cloud subscriptions,
       no vendor lock-in, nothing that phones home.</p>
       <div class="rk-grid rk-grid-4 rk-hl-shelfgrid">
@@ -147,24 +148,24 @@
           <a class="rk-hl-app" href="https://github.com/prometheus/prometheus" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/prometheus" alt="" loading="lazy"><span>Prometheus</span></a>
           <a class="rk-hl-app" href="https://github.com/grafana/grafana" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/grafana" alt="" loading="lazy"><span>Grafana</span></a>
           <a class="rk-hl-app" href="https://github.com/jaegertracing/jaeger" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/jaeger" alt="" loading="lazy"><span>Jaeger</span></a>
-          <a class="rk-hl-app" href="https://github.com/henrygd/beszel" target="_blank" rel="noopener"><i class="rk-hl-init">BZ</i><span>Beszel</span></a>
-          <a class="rk-hl-app" href="https://github.com/gatus/gatus" target="_blank" rel="noopener"><i class="rk-hl-init">G</i><span>Gatus</span></a>
+          <a class="rk-hl-app" href="https://github.com/henrygd/beszel" target="_blank" rel="noopener"><img class="rk-hl-logo" src="/img/apps/beszel.svg" alt="" loading="lazy"><span>Beszel</span></a>
+          <a class="rk-hl-app" href="https://github.com/gatus/gatus" target="_blank" rel="noopener"><img class="rk-hl-logo" src="/img/apps/gatus.png" alt="" loading="lazy"><span>Gatus</span></a>
         </div></div>
         <div class="rk-card"><span class="rk-card-name">Data</span><div class="rk-hl-apps">
-          <a class="rk-hl-app" href="https://www.postgresql.org" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/postgresql" alt="" loading="lazy"><span>PostgreSQL</span></a>
-          <a class="rk-hl-app" href="https://www.pgadmin.org" target="_blank" rel="noopener"><i class="rk-hl-init">PA</i><span>pgAdmin</span></a>
+          <a class="rk-hl-app" href="https://www.postgresql.org" target="_blank" rel="noopener"><img class="rk-hl-logo" src="https://cdn.simpleicons.org/postgresql" alt="" loading="lazy"><span>PostgreSQL</span></a>
+          <a class="rk-hl-app" href="https://www.pgadmin.org" target="_blank" rel="noopener"><img class="rk-hl-logo" src="/img/apps/pgadmin.png" alt="" loading="lazy"><span>pgAdmin</span></a>
         </div></div>
         <div class="rk-card"><span class="rk-card-name">Intelligence</span><div class="rk-hl-apps">
-          <a class="rk-hl-app" href="https://github.com/open-webui/open-webui" target="_blank" rel="noopener"><i class="rk-hl-init">OW</i><span>Open WebUI</span></a>
-          <a class="rk-hl-app" href="https://github.com/plastic-labs/honcho" target="_blank" rel="noopener"><i class="rk-hl-init">H</i><span>Honcho</span></a>
-          <a class="rk-hl-app" href="https://github.com/NousResearch/Hermes-Agent" target="_blank" rel="noopener"><i class="rk-hl-init">✦</i><span>Hermes</span></a>
+          <a class="rk-hl-app" href="https://github.com/open-webui/open-webui" target="_blank" rel="noopener"><img class="rk-hl-logo" src="/img/apps/openwebui.png" alt="" loading="lazy"><span>Open WebUI</span></a>
+          <a class="rk-hl-app" href="https://github.com/plastic-labs/honcho" target="_blank" rel="noopener"><img class="rk-hl-logo" src="/img/apps/honcho.svg" alt="" loading="lazy"><span>Honcho</span></a>
+          <a class="rk-hl-app" href="https://github.com/NousResearch/Hermes-Agent" target="_blank" rel="noopener"><img class="rk-hl-logo" src="/img/apps/hermes.svg" alt="" loading="lazy"><span>Hermes</span></a>
         </div></div>
         <div class="rk-card"><span class="rk-card-name">Everyday</span><div class="rk-hl-apps">
-          <a class="rk-hl-app" href="https://github.com/bnlqn/overlook" target="_blank" rel="noopener"><i class="rk-hl-init">OV</i><span>Overlook</span></a>
-          <a class="rk-hl-app" href="https://github.com/kubernetes-sigs/headlamp" target="_blank" rel="noopener"><i class="rk-hl-init">HL</i><span>Headlamp</span></a>
+          <a class="rk-hl-app" href="https://github.com/bnlqn/overlook" target="_blank" rel="noopener"><img class="rk-hl-logo" src="/img/apps/overlook.png" alt="" loading="lazy"><span>Overlook</span></a>
+          <a class="rk-hl-app" href="https://github.com/kubernetes-sigs/headlamp" target="_blank" rel="noopener"><img class="rk-hl-logo" src="/img/apps/headlamp.png" alt="" loading="lazy"><span>Headlamp</span></a>
           <a class="rk-hl-app" href="https://github.com/portainer/portainer" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/portainer" alt="" loading="lazy"><span>Portainer</span></a>
           <a class="rk-hl-app" href="https://github.com/mealie-recipes/mealie" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/mealie" alt="" loading="lazy"><span>Mealie</span></a>
-          <a class="rk-hl-app" href="https://github.com/archivebox/archivebox" target="_blank" rel="noopener"><i class="rk-hl-init">AB</i><span>ArchiveBox</span></a>
+          <a class="rk-hl-app" href="https://github.com/archivebox/archivebox" target="_blank" rel="noopener"><img class="rk-hl-logo" src="/img/apps/archivebox.png" alt="" loading="lazy"><span>ArchiveBox</span></a>
           <a class="rk-hl-app" href="https://github.com/homebridge/homebridge" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/homebridge" alt="" loading="lazy"><span>Homebridge</span></a>
         </div></div>
         <div class="rk-card"><span class="rk-card-name">Syncers &amp; cronjobs</span><div class="rk-hl-apps">
@@ -181,25 +182,45 @@
 {{/* ---------------- nodes ---------------- */}}
 <section class="rk-section rk-band">
   <div class="rk-wrap">
-    {{ partial "rk/section-head.html" (dict "eyebrow" "fleet" "title" "Meet the nodes" "sub" "Four machines of very different sizes — three scheduled by k3s, one free-running on Docker.") }}
-    <div class="rk-grid rk-grid-4 rk-reveal">
-      <div class="rk-card rk-hl-node">
-        <div class="rk-card-name rk-mono">anchor</div>
+    {{ partial "rk/section-head.html" (dict "eyebrow" "fleet" "title" "Meet the machines" "sub" "Five machines of very different sizes — four scheduled by k3s, one running outside the cluster.") }}
+    <div class="rk-hl-fleet rk-reveal">
+      <div class="rk-card rk-device" style="--glow: 125, 211, 252;">
+        <div class="rk-device-art" aria-hidden="true">
+          <img src="/img/devices/elitedesk.png" alt="" loading="lazy">
+        </div>
+        <div class="rk-card-name rk-mono">homelab</div>
         <p class="rk-card-desc">Control plane and edge. The dependable x86 workstation that carries the DNS and the ingress.</p>
         <div class="rk-card-meta"><span>amd64</span><span>ubuntu lts</span><span>cp + edge</span></div>
       </div>
-      <div class="rk-card rk-hl-node">
-        <div class="rk-card-name rk-mono">brain</div>
-        <p class="rk-card-desc">The NVIDIA DGX Spark with the modern GPU. Runs bare Docker outside k3s — it serves the local LLM that backs the home AI stack, while its monitoring agents report into the cluster.</p>
+      <div class="rk-card rk-device" style="--glow: 167, 139, 250;">
+        <div class="rk-device-art" aria-hidden="true">
+          <img src="/img/devices/mp9.png" alt="" loading="lazy">
+        </div>
+        <div class="rk-card-name rk-mono">mp9</div>
+        <p class="rk-card-desc">A compact x86 mini PC — the cluster's second control plane and the other half of the HA edge. When the ingress rolls, mp9 keeps the lights on.</p>
+        <div class="rk-card-meta"><span>amd64</span><span>mini pc</span><span>cp + edge</span></div>
+      </div>
+      <div class="rk-card rk-device" style="--glow: 118, 185, 0;">
+        <div class="rk-device-art" aria-hidden="true">
+          <img src="/img/devices/spark.png" alt="" loading="lazy">
+        </div>
+        <div class="rk-card-name rk-mono">spark</div>
+        <p class="rk-card-desc">The NVIDIA DGX Spark with the modern GPU. Runs outside the cluster — it serves the local LLM that backs the home AI stack, while its monitoring agents report into the cluster.</p>
         <div class="rk-card-meta"><span>arm64</span><span>dgx spark</span><span>docker</span><span>vllm</span></div>
       </div>
-      <div class="rk-card rk-hl-node">
-        <div class="rk-card-name rk-mono">sidekick</div>
+      <div class="rk-card rk-device" style="--glow: 52, 211, 153;">
+        <div class="rk-device-art" aria-hidden="true">
+          <img src="/img/devices/jetson.png" alt="" loading="lazy">
+        </div>
+        <div class="rk-card-name rk-mono">jetson</div>
         <p class="rk-card-desc">An NVIDIA Jetson with spare GPU cycles. Untainted, so it catches general workloads whenever it's idle.</p>
         <div class="rk-card-meta"><span>arm64</span><span>gpu</span><span>tegra</span></div>
       </div>
-      <div class="rk-card rk-hl-node">
-        <div class="rk-card-name rk-mono">tinkerer</div>
+      <div class="rk-card rk-device" style="--glow: 248, 113, 113;">
+        <div class="rk-device-art" aria-hidden="true">
+          <img src="/img/devices/raspberry.png" alt="" loading="lazy">
+        </div>
+        <div class="rk-card-name rk-mono">raspberry</div>
         <p class="rk-card-desc">A Raspberry Pi doing genuinely useful work. Light services only — RAM is the currency here.</p>
         <div class="rk-card-meta"><span>arm64</span><span>debian</span><span>light</span></div>
       </div>
@@ -213,13 +234,19 @@
     {{ partial "rk/section-head.html" (dict "eyebrow" "network & storage" "title" "Under the hood" "sub" "The router and the disks the whole cluster leans on.") }}
     <div class="rk-grid rk-grid-2 rk-reveal">
       <div class="rk-card">
+        <div class="rk-device-art rk-device-art--sm" aria-hidden="true" style="--glow: 56, 189, 248;">
+          <img src="/img/devices/udr7.png" alt="" loading="lazy">
+        </div>
         <div class="rk-card-name">UniFi Dream Router</div>
         <p class="rk-card-desc">The network itself is UniFi. The UDR runs the LAN and hands DNS upstream to AdGuard Home, which serves the <span class="rk-mono">*.lan</span> wildcard — every app gets a name without touching the internet. A small syncer polls live UniFi clients and keeps per-device DNS records current, so even DHCP leases become GitOps-adjacent.</p>
         <div class="rk-card-meta"><a href="https://github.com/rajkumaar23/unifi-adguard-sync" target="_blank" rel="noopener" class="rk-link-arrow">syncer source →</a></div>
       </div>
       <div class="rk-card">
+        <div class="rk-device-art rk-device-art--sm rk-device-art--no-glow" aria-hidden="true">
+          <img src="/img/devices/node804.png" alt="" loading="lazy">
+        </div>
         <div class="rk-card-name">The NAS</div>
-        <p class="rk-card-desc">Every persistent byte in the cluster lives on a self-built NAS — all PVCs served over NFS via a CSI driver with <span class="rk-mono">Retain</span> policy, an SSD class for latency-sensitive databases, and an IPMI-scheduled backup drive that wakes only when it's needed.</p>
+        <p class="rk-card-desc">Every persistent byte in the cluster lives on a self-built NAS — all PVCs served over NFS via a CSI driver with <span class="rk-mono">Retain</span> policy and an SSD class for latency-sensitive databases.</p>
         <div class="rk-card-meta"><a href="/posts/nas/" class="rk-link-arrow">read the build log →</a></div>
       </div>
     </div>

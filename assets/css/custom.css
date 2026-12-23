@@ -561,6 +561,7 @@ html.dark .rk-hl-appnote { color: rgb(var(--color-neutral-400)); }
 .rk-device-art--sm { min-height: 105px; padding: 0.9rem 1rem 0.5rem; }
 .rk-device-art--sm svg { width: min(120px, 62%); }
 .rk-device-art--sm img { max-width: 72%; max-height: 90px; }
+html.dark .rk-device-art img[src*="node804"] { filter: brightness(1.12) drop-shadow(0 0 10px rgba(251, 191, 36, 0.28)) drop-shadow(0 6px 8px rgba(255, 255, 255, 0.12)); }
 
 /* print: keep it clean */
 @media print { .rk-hero-aurora, .rk-hero-grid, .rk-terminal { display: none; } }

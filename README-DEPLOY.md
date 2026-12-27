@@ -36,7 +36,7 @@ No pre-build step needed — all live data is fetched in the browser:
 |---|---|
 | Custom homepage (aurora hero, typing terminal, CTA) | `layouts/_partials/home/custom.html` + `config: homepage.layout = "custom"` |
 | Design system on Congo tokens (`--color-primary-*` etc.) | `assets/css/custom.css` |
-| Scroll reveal + terminal typing (no layout shift, reduced-motion aware) | `assets/js/site.js` |
+| Scroll reveal + terminal typing (no layout shift, reduced-motion aware) + active nav-tab marker (`.rk-nav-active` → purple underline, `aria-current`) | `assets/js/site.js` |
 | Live GitHub stats hydration + snapshot fallback | `assets/js/gh-stats.js`, `static/data/github.json` |
 | Card partials + fingerprinted asset hook | `layouts/_partials/rk/*`, `extend-head.html` |
 | Project grid, post card grid (cover + gradient placeholder), about timeline, 404 | `layouts/{projects,posts,about}/list.html`, `404.html` |

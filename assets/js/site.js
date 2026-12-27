@@ -117,3 +117,24 @@
   }
   run();
 })();
+
+// ---- active nav tab ----
+// Congo renders no current-page hook, so mark the matching menu link here:
+// exact-path or section-prefix match (skips the logo "/" and external links).
+// CSS in custom.css draws the purple underline off .rk-nav-active.
+(function () {
+  "use strict";
+  function norm(s) { return (s || "").replace(/\/+$/, "").toLowerCase(); }
+  var here = norm(location.pathname);
+  document.querySelectorAll("header nav a[href]").forEach(function (a) {
+    var url;
+    try { url = new URL(a.href, location.href); } catch (e) { return; }
+    if (url.host !== location.host) return;
+    var path = norm(url.pathname);
+    if (!path) return; // site logo link
+    if (here === path || here.indexOf(path + "/") === 0) {
+      a.setAttribute("aria-current", "page");
+      a.classList.add("rk-nav-active");
+    }
+  });
+})();
